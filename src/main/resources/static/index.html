@@ -8,72 +8,130 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-background"></div>
-    <div class="glass-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="logo-tiger"></div>
-                <h1>CodeTiger</h1>
-            </div>
-            <nav>
-                <ul>
-                    <li class="active"><span>Dashboard</span></li>
-                    <li><span>Pipelines</span></li>
-                    <li><span>Settings</span></li>
-                </ul>
-            </nav>
-            <div class="sidebar-footer">
-                <p>v1.0-alpha</p>
-            </div>
-        </aside>
+    <!-- Parallax Hero Background Container -->
+    <div id="parallax-container" class="parallax-hero">
+        <div class="parallax-overlay"></div>
+        <!-- Layers will be injected here by app.js -->
+    </div>
+    
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <div class="brand">
+            <div class="logo-tiger"></div>
+            <h1>codeTiger</h1>
+        </div>
+        <ul class="nav-links">
+            <li id="nav-pipelines" class="active">Pipelines</li>
+            <li id="nav-environments">Environments</li>
+            <li id="nav-settings">Settings</li>
+        </ul>
+        <div class="user-status">
+            <div class="status-dot"></div>
+            <span>System Online</span>
+        </div>
+    </nav>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <header>
-                <h2>Pipeline Dashboard</h2>
-                <div class="user-profile">
-                    <span class="status-dot"></span> Online
+    <!-- Command Center (Main View) -->
+    <main class="command-center view-section" id="view-pipelines">
+        <!-- Pipelines List Side -->
+        <section class="pipelines-list" id="pipelines-container">
+            <!-- Injected by JS -->
+        </section>
+
+        <!-- Visualization Side -->
+        <section class="visualization-panel">
+            <div class="viz-header">
+                <h2 id="active-pipeline-name">Select a Pipeline</h2>
+                <div id="active-pipeline-status" class="status-badge waiting">WAITING</div>
+            </div>
+            
+            <div class="node-graph-container">
+                <div class="graph-track"></div>
+                <div id="node-graph" class="node-graph">
+                    <!-- Nodes injected by JS (e.g. Build -> Test -> Deploy) -->
+                    <div class="empty-state">System idle. Awaiting trigger sequence.</div>
                 </div>
-            </header>
-
-            <div class="dashboard-grid">
-                <!-- Pipeline List Section -->
-                <section class="panel pipelines-panel">
-                    <h3>Available Pipelines</h3>
-                    <div id="pipelines-container" class="pipelines-list">
-                        <!-- Pipelines injected here -->
-                        <div class="loading-pulse">Loading pipelines...</div>
-                    </div>
-                </section>
-
-                <!-- Execution Tracking Section -->
-                <section class="panel execution-panel">
-                    <div class="execution-header">
-                        <h3>Live Execution</h3>
-                        <div id="overall-status" class="status-badge waiting">WAITING</div>
-                    </div>
-
-                    <div class="stage-tracker" id="stage-tracker">
-                        <!-- Stages injected here -->
-                        <div class="placeholder-text">Select a pipeline to trigger</div>
-                    </div>
-
-                    <!-- Terminal Window -->
-                    <div class="terminal-window">
-                        <div class="terminal-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                            <span class="terminal-title">codetiger-bash</span>
-                        </div>
-                        <div class="terminal-body" id="terminal-output">
-                            <div class="log-line system">> System ready. Waiting for pipeline trigger...</div>
-                        </div>
-                    </div>
-                </section>
             </div>
-        </main>
+        </section>
+    </main>
+
+    <!-- Environments View -->
+    <main class="command-center view-section hidden" id="view-environments">
+        <div class="env-grid">
+            <div class="env-card">
+                <div class="env-header">
+                    <h3>Production</h3>
+                    <div class="status-badge passed">STABLE</div>
+                </div>
+                <div class="env-stats">
+                    <span>Region: <strong>us-east-1</strong></span>
+                    <span>Active Pods: <strong>24</strong></span>
+                    <span>Last Deploy: <strong>2 hrs ago</strong></span>
+                </div>
+            </div>
+            <div class="env-card">
+                <div class="env-header">
+                    <h3>Staging Sandbox</h3>
+                    <div class="status-badge running">SYNCING</div>
+                </div>
+                <div class="env-stats">
+                    <span>Region: <strong>eu-west-2</strong></span>
+                    <span>Active Pods: <strong>8</strong></span>
+                    <span>Last Deploy: <strong>Running now</strong></span>
+                </div>
+            </div>
+            <div class="env-card">
+                <div class="env-header">
+                    <h3>QA Environment</h3>
+                    <div class="status-badge passed">STABLE</div>
+                </div>
+                <div class="env-stats">
+                    <span>Region: <strong>us-east-1</strong></span>
+                    <span>Active Pods: <strong>4</strong></span>
+                    <span>Last Deploy: <strong>Yesterday</strong></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings View -->
+    <main class="command-center view-section hidden" id="view-settings">
+        <div class="settings-container">
+            <h2>System Settings</h2>
+            <div class="form-group">
+                <label>Organization Name</label>
+                <input type="text" value="CodeTiger Enterprise">
+            </div>
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email" value="admin@codetiger.io">
+            </div>
+            <div class="form-group">
+                <label>Default Deployment Region</label>
+                <input type="text" value="us-east-1">
+            </div>
+            <div style="margin-top: 2rem;">
+                <button class="trigger-btn">Save Changes</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Slide-Up Immersive Terminal -->
+    <div id="terminal-overlay" class="terminal-overlay hidden">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="window-controls">
+                    <div class="dot red" id="close-terminal"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <span class="terminal-title">codeTiger-bash</span>
+                <button class="minimize-btn" id="minimize-terminal">↓</button>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+                <div class="log-line system">> CodeTiger OS initialized. Terminal ready...</div>
+            </div>
+        </div>
     </div>
     <script src="app.js"></script>
 </body>
