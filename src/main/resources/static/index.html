@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTiger CI/CD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background"></div>
+    <div class="glass-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-tiger"></div>
+                <h1>CodeTiger</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><span>Dashboard</span></li>
+                    <li><span>Pipelines</span></li>
+                    <li><span>Settings</span></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>v1.0-alpha</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h2>Pipeline Dashboard</h2>
+                <div class="user-profile">
+                    <span class="status-dot"></span> Online
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Pipeline List Section -->
+                <section class="panel pipelines-panel">
+                    <h3>Available Pipelines</h3>
+                    <div id="pipelines-container" class="pipelines-list">
+                        <!-- Pipelines injected here -->
+                        <div class="loading-pulse">Loading pipelines...</div>
+                    </div>
+                </section>
+
+                <!-- Execution Tracking Section -->
+                <section class="panel execution-panel">
+                    <div class="execution-header">
+                        <h3>Live Execution</h3>
+                        <div id="overall-status" class="status-badge waiting">WAITING</div>
+                    </div>
+
+                    <div class="stage-tracker" id="stage-tracker">
+                        <!-- Stages injected here -->
+                        <div class="placeholder-text">Select a pipeline to trigger</div>
+                    </div>
+
+                    <!-- Terminal Window -->
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="terminal-title">codetiger-bash</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-output">
+                            <div class="log-line system">> System ready. Waiting for pipeline trigger...</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
